@@ -35,61 +35,73 @@ The DFT band gap problem is an inherent error when using semi-local functionals,
 \subsection{Comparing PBE and HSE06}
 
 
+% ---------------------------------------------------------------- GaN
 \begin{table}[htbp]
   \centering
   \small % slightly smaller font
+  \renewcommand{\arraystretch}{1.25} % extra row height for two-line cells
   \caption{Comparison of PBE and HSE06 results for wurtzite GaN against experiment.
   Percentages in parentheses are relative errors with respect to experiment,
   $(\text{calc}-\text{expt})/\text{expt}$. The HSE06 run used \texttt{NKRED = 1}.}
   \label{tab:pbe_vs_hse06_gan}
   \begin{tabular}{l rrr}
     \toprule
-    Quantity & PBE & HSE06 & Expt. \\
+    Functional & PBE & HSE06 & Expt. \\
     \midrule
     \texttt{ENCUT} (eV)        & 400 & 400 & --- \\
     Converged $k$-mesh         & $5\times5\times3$ & $5\times5\times3$ & --- \\
     \texttt{NKRED}             & --- & 1 & --- \\
     \midrule
-    $a$ (\AA)                  & 3.1982 (+0.29\%) & 3.1645 ($-$0.77\%) & 3.189 \\
-    $c$ (\AA)                  & 5.2085 (+0.59\%) & 5.1446 ($-$0.65\%) & 5.178 \\
-    $c/a$                      & 1.6286 (+0.30\%) & 1.6257 (+0.12\%)   & 1.6237 \\
-    Band gap (eV)              & 1.829 ($-$46.1\%) & 3.383 ($-$0.2\%)  & 3.39 \\
-    $\Delta H_\mathrm{f}$ (eV) & $-$0.936 ($-$42.4\%) & $-$1.215 ($-$25.2\%) & $-$1.625 \\
+    $a$ (\AA)                  & \shortstack[r]{3.1982 \\ (+0.29\%)} & \shortstack[r]{3.1645 \\ ($-$0.77\%)} & 3.189 \\
+    $c$ (\AA)                  & \shortstack[r]{5.2085 \\ (+0.59\%)} & \shortstack[r]{5.1446 \\ ($-$0.65\%)} & 5.178 \\
+    $c/a$                      & \shortstack[r]{1.6286 \\ (+0.30\%)} & \shortstack[r]{1.6257 \\ (+0.12\%)}   & 1.6237 \\
+    Band gap (eV)              & \shortstack[r]{1.829 \\ ($-$46.1\%)} & \shortstack[r]{3.383 \\ ($-$0.2\%)}  & 3.39 \\
+    $\Delta H_\mathrm{f}$ (eV) & \shortstack[r]{$-$0.936 \\ ($-$42.4\%)} & \shortstack[r]{$-$1.215 \\ ($-$25.2\%)} & $-$1.625 \\
     \midrule
-    CPU time, relaxation       & 399.275 & 1687.755 & --- \\
-    CPU time, bulk Ga          &  &  & --- \\ % TODO: fill in
-    CPU time, bulk N           &  &  & --- \\ % TODO: fill in
-    CPU time, $\Delta H_\mathrm{f}$ &  &  & --- \\ % TODO: fill in
+    CPU time (s), relaxation       & 399.275 & 1687.755 & --- \\
+    CPU time (s), band gap         & 860.804 & 1221.238 & --- \\
+    CPU time (s), bulk Ga          &  &  & --- \\ % TODO: fill in
+    CPU time (s), bulk N           & 795.965 & 635.749 & --- \\
+    CPU time (s), $\Delta H_\mathrm{f}$ &  &  & --- \\ % TODO: fill in
     \bottomrule
   \end{tabular}
 \end{table}
 
-% ---------------------------------------------------------------- AlN
 \begin{table}[htbp]
   \centering
   \small % slightly smaller font
-  \caption{Comparison of PBE and HSE06 results for wurtzite AlN against experiment.
+  \renewcommand{\arraystretch}{1.25} % extra row height for two-line cells
+  \caption{Comparison of PBE and HSE06 results for wurtzite GaN and AlN against experiment.
   Percentages in parentheses are relative errors with respect to experiment,
-  $(\text{calc}-\text{expt})/\text{expt}$. The HSE06 run used \texttt{NKRED = 1}.}
-  \label{tab:pbe_vs_hse06_aln}
-  \begin{tabular}{l rrr}
+  $(\text{calc}-\text{expt})/\text{expt}$. All calculations used a converged ENCUT = 400 eV and $5\times5\times3$ $k$-mesh. The HSE06 runs used \texttt{NKRED = 1}.}
+  \label{tab:pbe_vs_hse06}
+  \begin{tabular}{l rrr @{\hspace{1.5em}} rrr} % small gap between the GaN and AlN blocks
     \toprule
-    Quantity & PBE & HSE06 & Expt. \\
+    & \multicolumn{3}{c}{GaN} & \multicolumn{3}{c}{AlN} \\
+    \cmidrule(r){2-4} \cmidrule(l){5-7}
+    Functional & PBE & HSE06 & Expt. & PBE & HSE06 & Expt. \\
     \midrule
-    \texttt{ENCUT} (eV)        & 400 & 400 & --- \\
-    Converged $k$-mesh         & $5\times5\times3$ & $5\times5\times3$ & --- \\
-    \texttt{NKRED}             & --- & 1 & --- \\
+    \shortstack[l]{$a$ (\AA) \\ \strut}                  & \shortstack[r]{3.1982 \\ (+0.29\%)} & \shortstack[r]{3.1645 \\ ($-$0.77\%)} & \shortstack[r]{3.189 \\ \strut}
+                               & \shortstack[r]{3.1120 \\ (+0.00\%)} & \shortstack[r]{3.0869 \\ ($-$0.81\%)} & \shortstack[r]{3.112 \\ \strut} \\
+    \cmidrule{1-7} % thin rule between property rows
+    \shortstack[l]{$c$ (\AA) \\ \strut}                  & \shortstack[r]{5.2085 \\ (+0.59\%)} & \shortstack[r]{5.1446 \\ ($-$0.65\%)} & \shortstack[r]{5.178 \\ \strut}
+                               & \shortstack[r]{4.9826 \\ (+0.01\%)} & \shortstack[r]{4.9365 \\ ($-$0.91\%)} & \shortstack[r]{4.982 \\ \strut} \\
+    \cmidrule{1-7} % thin rule between property rows
+    \shortstack[l]{$c/a$ \\ \strut}                      & \shortstack[r]{1.6286 \\ (+0.30\%)} & \shortstack[r]{1.6257 \\ (+0.12\%)} & \shortstack[r]{1.6237 \\ \strut}
+                               & \shortstack[r]{1.6011 \\ (+0.01\%)} & \shortstack[r]{1.5992 \\ ($-$0.11\%)} & \shortstack[r]{1.6009 \\ \strut} \\
+    \cmidrule{1-7} % thin rule between property rows
+    \shortstack[l]{Band gap (eV) \\ \strut}              & \shortstack[r]{1.829 \\ ($-$46.1\%)} & \shortstack[r]{3.383 \\ ($-$0.2\%)} & \shortstack[r]{3.39 \\ \strut}
+                               & \shortstack[r]{4.187 \\ ($-$32.5\%)} & \shortstack[r]{5.802 \\ ($-$6.4\%)} & \shortstack[r]{6.2 \\ \strut} \\
+    \cmidrule{1-7} % thin rule between property rows
+    \shortstack[l]{$\Delta H_\mathrm{f}$ (eV) \\ \strut} & \shortstack[r]{$-$0.936 \\ ($-$42.4\%)} & \shortstack[r]{$-$1.215 \\ ($-$25.2\%)} & \shortstack[r]{$-$1.625 \\ \strut}
+                               & \shortstack[r]{$-$2.831 \\ ($-$14.1\%)} & \shortstack[r]{$-$3.136 \\ ($-$4.8\%)} & \shortstack[r]{$-$3.296 \\ \strut} \\
     \midrule
-    $a$ (\AA)                  & 3.1120 (+0.00\%) & 3.0869 ($-$0.81\%) & 3.112 \\
-    $c$ (\AA)                  & 4.9826 (+0.01\%) & 4.9365 ($-$0.91\%) & 4.982 \\
-    $c/a$                      & 1.6011 (+0.01\%) & 1.5992 ($-$0.11\%) & 1.6009 \\
-    Band gap (eV)              & 4.187 ($-$32.5\%) & 5.802 ($-$6.4\%)  & 6.2 \\
-    $\Delta H_\mathrm{f}$ (eV) & $-$2.831 ($-$14.1\%) & $-$3.136 ($-$4.8\%) & $-$3.296 \\
-    \midrule
-    CPU time, relaxation       & 250.325 & 185.714 & --- \\
-    CPU time, bulk Al          &  &  & --- \\ % TODO: fill in
-    CPU time, bulk N           &  &  & --- \\ % TODO: fill in
-    CPU time, $\Delta H_\mathrm{f}$ &  &  & --- \\ % TODO: fill in
+    \multicolumn{7}{l}{\textit{CPU time (s)}} \\
+    \hspace{1em}relaxation   & 399.275 & 1687.755 & --- & 250.325 & 185.714 & --- \\
+    \hspace{1em}band gap     & 860.804 & 1221.238 & --- & 428.228 & 150.362 & --- \\
+    \hspace{1em}bulk metal (Ga / Al) &  &  & --- &  &  & --- \\ % TODO: fill in
+    \hspace{1em}bulk N       & 795.965 & 635.749 & --- & 795.965 & 635.749 & --- \\
+    \hspace{1em}$\Delta H_\mathrm{f}$ &  &  & --- &  &  & --- \\ % TODO: fill in
     \bottomrule
   \end{tabular}
 \end{table}
