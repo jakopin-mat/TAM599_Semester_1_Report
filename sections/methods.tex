@@ -35,38 +35,6 @@ The DFT band gap problem is an inherent error when using semi-local functionals,
 \subsection{Comparing PBE and HSE06}
 
 
-% ---------------------------------------------------------------- GaN
-\begin{table}[htbp]
-  \centering
-  \small % slightly smaller font
-  \renewcommand{\arraystretch}{1.25} % extra row height for two-line cells
-  \caption{Comparison of PBE and HSE06 results for wurtzite GaN against experiment.
-  Percentages in parentheses are relative errors with respect to experiment,
-  $(\text{calc}-\text{expt})/\text{expt}$. The HSE06 run used \texttt{NKRED = 1}.}
-  \label{tab:pbe_vs_hse06_gan}
-  \begin{tabular}{l rrr}
-    \toprule
-    Functional & PBE & HSE06 & Expt. \\
-    \midrule
-    \texttt{ENCUT} (eV)        & 400 & 400 & --- \\
-    Converged $k$-mesh         & $5\times5\times3$ & $5\times5\times3$ & --- \\
-    \texttt{NKRED}             & --- & 1 & --- \\
-    \midrule
-    $a$ (\AA)                  & \shortstack[r]{3.1982 \\ (+0.29\%)} & \shortstack[r]{3.1645 \\ ($-$0.77\%)} & 3.189 \\
-    $c$ (\AA)                  & \shortstack[r]{5.2085 \\ (+0.59\%)} & \shortstack[r]{5.1446 \\ ($-$0.65\%)} & 5.178 \\
-    $c/a$                      & \shortstack[r]{1.6286 \\ (+0.30\%)} & \shortstack[r]{1.6257 \\ (+0.12\%)}   & 1.6237 \\
-    Band gap (eV)              & \shortstack[r]{1.829 \\ ($-$46.1\%)} & \shortstack[r]{3.383 \\ ($-$0.2\%)}  & 3.39 \\
-    $\Delta H_\mathrm{f}$ (eV) & \shortstack[r]{$-$0.936 \\ ($-$42.4\%)} & \shortstack[r]{$-$1.215 \\ ($-$25.2\%)} & $-$1.625 \\
-    \midrule
-    CPU time (s), relaxation       & 399.275 & 1687.755 & --- \\
-    CPU time (s), band gap         & 860.804 & 1221.238 & --- \\
-    CPU time (s), bulk Ga          &  &  & --- \\ % TODO: fill in
-    CPU time (s), bulk N           & 795.965 & 635.749 & --- \\
-    CPU time (s), $\Delta H_\mathrm{f}$ &  &  & --- \\ % TODO: fill in
-    \bottomrule
-  \end{tabular}
-\end{table}
-
 \begin{table}[htbp]
   \centering
   \small % slightly smaller font
@@ -81,10 +49,10 @@ The DFT band gap problem is an inherent error when using semi-local functionals,
     \cmidrule(r){2-4} \cmidrule(l){5-7}
     Functional & PBE & HSE06 & Expt. & PBE & HSE06 & Expt. \\
     \midrule
-    \shortstack[l]{$a$ (\AA) \\ \strut}                  & \shortstack[r]{3.1982 \\ (+0.29\%)} & \shortstack[r]{3.1645 \\ ($-$0.77\%)} & \shortstack[r]{3.189 \\ \strut}
+    \shortstack[l]{$a$ (\AA) \\ \strut}                  & \shortstack[r]{3.1981 \\ (+0.29\%)} & \shortstack[r]{3.1645 \\ ($-$0.77\%)} & \shortstack[r]{3.189 \\ \strut}
                                & \shortstack[r]{3.1120 \\ (+0.00\%)} & \shortstack[r]{3.0869 \\ ($-$0.81\%)} & \shortstack[r]{3.112 \\ \strut} \\
     \cmidrule{1-7} % thin rule between property rows
-    \shortstack[l]{$c$ (\AA) \\ \strut}                  & \shortstack[r]{5.2085 \\ (+0.59\%)} & \shortstack[r]{5.1446 \\ ($-$0.65\%)} & \shortstack[r]{5.178 \\ \strut}
+    \shortstack[l]{$c$ (\AA) \\ \strut}                  & \shortstack[r]{5.2084 \\ (+0.59\%)} & \shortstack[r]{5.1446 \\ ($-$0.65\%)} & \shortstack[r]{5.178 \\ \strut}
                                & \shortstack[r]{4.9826 \\ (+0.01\%)} & \shortstack[r]{4.9365 \\ ($-$0.91\%)} & \shortstack[r]{4.982 \\ \strut} \\
     \cmidrule{1-7} % thin rule between property rows
     \shortstack[l]{$c/a$ \\ \strut}                      & \shortstack[r]{1.6286 \\ (+0.30\%)} & \shortstack[r]{1.6257 \\ (+0.12\%)} & \shortstack[r]{1.6237 \\ \strut}
@@ -97,14 +65,30 @@ The DFT band gap problem is an inherent error when using semi-local functionals,
                                & \shortstack[r]{$-$2.831 \\ ($-$14.1\%)} & \shortstack[r]{$-$3.136 \\ ($-$4.8\%)} & \shortstack[r]{$-$3.296 \\ \strut} \\
     \midrule
     \multicolumn{7}{l}{\textit{CPU time (s)}} \\
-    \hspace{1em}relaxation   & 399.275 & 1687.755 & --- & 250.325 & 185.714 & --- \\
-    \hspace{1em}band gap     & 860.804 & 1221.238 & --- & 428.228 & 150.362 & --- \\
-    \hspace{1em}bulk metal (Ga / Al) &  &  & --- &  &  & --- \\ % TODO: fill in
-    \hspace{1em}bulk N       & 795.965 & 635.749 & --- & 795.965 & 635.749 & --- \\
-    \hspace{1em}$\Delta H_\mathrm{f}$ &  &  & --- &  &  & --- \\ % TODO: fill in
+    \hspace{1em}relaxation   & 13.337 & 1687.755 & --- & 8.199 & 185.714 & --- \\
+    \hspace{1em}band gap     & 18.521 & 1221.238 & --- & 4.549 & 150.362 & --- \\
+    \hspace{1em}bulk metal (Ga / Al) & 112.26 & 76489.16 & --- & 5.662 & 521.13 & --- \\
+    \hspace{1em}bulk N       & 36.141 & 635.749 & --- & 36.141 & 635.749 & --- \\
+    \hspace{1em}$\Delta H_\mathrm{f}$ & 148.401 & 77124.909 & --- & 41.803 & 1156.879 & --- \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-    
+%Note: still need to add citation/references for the experimental values listed in the table above
+
+
+Computational cost has been measured in CPU time, where every calculation ran on 16 cores to ensure a fair comparison of the results. It is important to note that CPU time is not equivalent to wall time (the amount of time I sat at my desk waiting for the calculations to run) because of the parallelization, though not every calculation actually utilized all 16 cores assigned, so we need to be careful when estimating wall time, allocation time (what we would actually be billed for running these on the cluster), and compute time. Some of these numbers also needed to be extracted from OUTCAR files for calculations that did not converge on the first run, so there may be some errors in whether system overhead time was fully included in every result, but that should only contribute a difference of just a few seconds. Having said all that and keeping in mind these are not a perfectly rigorous measurement of computational cost, the compute times listed in the table above can serve as a useful tool for building an intuition of the computational expense of using different functionals.
+
+Across all calculations, the HSE06 functional was roughly two orders of magnitude more expensive than the PBE functional. The more expensive functional provided a significant improvement in estimating the band gap of both materials, as well as calculating the formation enthalpies (though the reduction is error was not quite as extreme), however it seems to have had a marginally detrimental effect when relaxing the materials to calculate the lattice constants. 
+
+Whether paying a certain computational cost is ``worth it" to obtain more numerically accurate results is a subjective decision that depends on the scope of the project and the goals of the researcher. For certain applications where a high degree of numerical accuracy is critical for project success, it may be considered ``worth it" to pay a cost three orders of magnitude more than the baseline. For the purposes of this exercise, however, we can make some loose statements on the trade-off between accuracy and cost. No matter what criteria is being used to define ``worthiness" of cost, there is almost certainly no case where it would be considered ``worth it" to use the HSE06 functional for calculating lattice constants, since paying the higher cost gave worse results compared to experimental values. Not only is PBE adequate, it is preferred.
+
+For any application where numerical accuracy is required, I would say the improvement in the band gap result (5x reduction of error for AlN and 230x for GaN) would typically be ``worth" the increase in compute time. Although a 30~60x increase in solution time seems like a lot, these calculations only went from a few seconds to less than half an hour at most. Of course, it's still important to consider how this will scale with larger cells, but for just the cost of ~20 minutes of compute, the more numerically accurate results of the HSE06 calculations are much more useful for any quantitative analysis of the materials, whereas the large error in the PBE calculations make those results useful only for qualitative comparisons. The results obtained from the PBE may be used to find the relative ordering of band gaps between materials, and perhaps determining whether they are direct or indirect, but could not and should not be used for any exact numerical analysis that depends on the magnitude of the gaps. 
+
+This dilemma requires more careful consideration when looking at the difference in calculated results for formation enthalpies between the two functionals. Here, the reduction in error is not as drastic (only a ~2x improvement for GaN and ~3x for AlN), and the improved results are still noticeably off from the experimental values. For GaN, the CPU time went from just a couple of minutes for PBE to over 20 hours for HSE06 (though it should be noted some portion of that time may be attributed to a failed/canceled run). For most scenarios, I would not consider this cost ``worth it", since a 25.2\% error in the results still wouldn't be usable in further calculations in an analysis that depends on accurate values for the formation enthalpy. Instead, it would likely be better to save the compute time by using PBE and restrict the analysis to qualitative comparisons.
+
+There is more of an argument to be made for paying the HSE06 cost for AlN, since the solution time only goes from about a minute to less than half an hour, and the error drops to less than 5\%. Depending on the project, this may be low enough to be usable in calculations dependent on the material's enthalpy of formation, so long as the error is reported and propagated appropriately.
+
+%Note: I still need to add discussion about why HSE06 helps
+
 \end{document}
